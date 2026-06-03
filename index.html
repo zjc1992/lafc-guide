@@ -37,6 +37,16 @@
     </div>
   </div>
 
+  <!-- Screenshot Gallery -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:28px;">
+    <img src="images/screenshot1.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot2.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot3.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot4.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot5.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot6.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
+  </div>
+
   <div class="grid">
     <a href="walkthrough.html" class="card">
       <div class="icon">📖</div>
@@ -98,3 +108,15 @@ DATA.chapters.forEach((ch, i) => {
 </script>
 </body>
 </html>
+
+  <!-- Video Section -->
+  <h2 class="sec-title">🎬 Official Trailer</h2>
+  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:28px;box-shadow:var(--shadow);">
+    <iframe src="https://store.steampowered.com/app/2101390" 
+      style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
+      allow="autoplay; fullscreen" allowfullscreen>
+    </iframe>
+  </div>
+  <p style="text-align:center;font-size:13px;color:var(--text-dim);margin-bottom:28px;">
+    🎬 <a href="https://store.steampowered.com/app/2101390" target="_blank" style="color:var(--primary);">Watch on Steam →</a>
+  </p>
