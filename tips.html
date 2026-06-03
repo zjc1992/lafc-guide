@@ -10,7 +10,7 @@
   <div class="header-inner">
     <a href="/" class="logo">🔍 L&amp;F Guide</a>
     <button class="hamburger" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
-    <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html">Achievements</a><a href="sidequests.html">Quests</a><a href="bugs.html">Fixes</a></nav>
+    <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html">Achievements</a><a href="sidequests.html">Quests</a><a href="bugs.html">Fixes</a></nav>    <div id="langWrap"></div>
   </div>
 </header>
 <main class="main">
@@ -38,5 +38,5 @@ document.getElementById('faqList').innerHTML = DATA.faq.map(f => `
   <div class="tip-card" style="border-left-color:#f5a623;"><h3>❓ ${f.q}</h3><p>${f.a}</p></div>
 `).join('');
 </script>
-</body>
+<script src="js/lang.js"></script></body>
 </html>
