@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost & Found Co. Guide - Walkthrough, Collectibles & Achievements</title>
+<meta name="description" content="Complete guide for Lost & Found Co. Full walkthrough with item locations, Juju spirit spots, side quests, achievements, and tips.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <a href="/" class="logo">🔍 L&amp;F Guide</a>
+    <nav class="nav">
+      <a href="/" class="active">Home</a>
+      <a href="walkthrough.html">Chapters</a>
+      <a href="collectibles.html">Items</a>
+      <a href="sidequests.html">Quests</a>
+      <a href="achievements.html">Achievements</a>
+      <a href="tips.html">Tips</a>
+    </nav>
+  </div>
+</div>
+
+<div class="container">
+  <div class="hero">
+    <div class="icon">🔍</div>
+    <div>
+      <h1>Lost & Found Co. Guide</h1>
+      <p>Complete walkthrough, all Juju spirit spots, hidden item locations, side quests, achievements, and pro tips. Made for players who want 100% completion.</p>
+      <div class="tags">
+        <span>🎮 Casual</span>
+        <span>🔍 Hidden Object</span>
+        <span>✨ Magic</span>
+        <span>🐤 Ducky</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <a href="walkthrough.html" class="card">
+      <div class="icon">📖</div>
+      <h3>📖 Walkthrough</h3>
+      <p>8 chapters with item lists, Juju spots, and puzzle solutions. Detailed part-by-part guide.</p>
+    </a>
+    <a href="collectibles.html" class="card">
+      <div class="icon">💎</div>
+      <h3>💎 All Items</h3>
+      <p>Every hidden item, collectible, and key item mapped by chapter and location.</p>
+    </a>
+    <a href="sidequests.html" class="card">
+      <div class="icon">🎯</div>
+      <h3>🎯 Side Quests</h3>
+      <p>All optional quests with giver locations, requirements, and reward details.</p>
+    </a>
+    <a href="achievements.html" class="card">
+      <div class="icon">🏆</div>
+      <h3>🏆 Achievements</h3>
+      <p>Full 20 achievement list with unlock conditions including secret achievements.</p>
+    </a>
+    <a href="tips.html" class="card">
+      <div class="icon">💡</div>
+      <h3>💡 Tips & FAQ</h3>
+      <p>Game mechanics, speed run guide, furniture collection guide, and common questions.</p>
+    </a>
+    <a href="faq.html" class="card">
+      <div class="icon">❓</div>
+      <h3>❓ FAQ</h3>
+      <p>Frequently asked questions about gameplay, game length, Steam Deck support, and more.</p>
+    </a>
+  </div>
+
+  <h2 class="sec-title">📖 All Chapters</h2>
+  <div id="recent"></div>
+
+  <div style="margin-top:24px;padding:20px;background:linear-gradient(135deg,#e8e5f5,#f0eef9);border-radius:12px;text-align:center;">
+    <p style="font-size:14px;color:var(--text-dim);">🎮 <strong>Get the game on Steam</strong></p>
+    <a href="https://store.steampowered.com/app/2101390" class="btn btn-primary" style="margin-top:8px;" target="_blank">Open Steam Page →</a>
+  </div>
+</div>
+
+<div class="footer"><p>Lost & Found Co. Guide · Fan site · Not affiliated with the developer</p></div>
+
+<script src="js/data.js"></script>
+<script>
+const recent = document.getElementById('recent');
+DATA.chapters.forEach((ch, i) => {
+  recent.innerHTML += `
+    <a href="chapter.html?id=${ch.id}" class="g-item">
+      <div class="num">${i+1}</div>
+      <div class="info">
+        <div class="title">${ch.title}</div>
+        <div class="desc">${ch.desc} · ${ch.sections} parts, ${ch.juju.length} Juju spirits</div>
+        <div class="tags">${ch.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      </div>
+    </a>`;
+});
+</script>
+</body>
+</html>

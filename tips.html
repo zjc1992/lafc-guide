@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tips & Tricks - Lost & Found Co. Guide</title>
+<meta name="description" content="Game tips, mechanics explained, and how to get unstuck in Lost & Found Co.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="header"><div class="header-inner">
+  <a href="/" class="logo">🔍 L&amp;F Guide</a>
+  <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html">Achievements</a><a href="tips.html" class="active">Tips</a></nav>
+</div></div>
+<div class="container">
+  <h2 class="sec-title">💡 Tips & Tricks</h2>
+  <div id="list"></div>
+</div>
+<div class="footer"><p>Lost & Found Co. Guide · Fan site</p></div>
+<script src="js/data.js"></script>
+<script>
+document.getElementById('list').innerHTML = DATA.tips.map(t => `
+  <div class="tip">
+    <h3>${t.title}</h3>
+    <p>${t.content}</p>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

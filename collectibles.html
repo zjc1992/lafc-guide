@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collectibles - Lost & Found Co. Guide</title>
+<meta name="description" content="All collectible items, Juju spirit locations, and hidden objects in Lost & Found Co.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="header"><div class="header-inner">
+  <a href="/" class="logo">🔍 L&amp;F Guide</a>
+  <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html" class="active">Collectibles</a><a href="achievements.html">Achievements</a><a href="tips.html">Tips</a></nav>
+</div></div>
+<div class="container">
+  <h2 class="sec-title">💎 All Collectibles</h2>
+  <input class="search" id="search" placeholder="Search items..." oninput="filter()">
+  <div id="list"></div>
+</div>
+<div class="footer"><p>Lost & Found Co. Guide · Fan site</p></div>
+<script src="js/data.js"></script>
+<script>
+function render(arr){
+  document.getElementById('list').innerHTML = arr.map((item,i) => `
+    <div class="i-item">
+      <div style="font-size:24px;width:36px;text-align:center;">🔹</div>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:14px;">${item.title}</div>
+        <div class="loc">📍 ${item.loc}</div>
+        <div style="font-size:12px;color:var(--text-dim);margin-top:2px;">${item.desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+function filter(){
+  const q = document.getElementById('search').value.toLowerCase();
+  render(DATA.items.filter(i => i.title.toLowerCase().includes(q) || i.loc.toLowerCase().includes(q)));
+}
+render(DATA.items);
+</script>
+</body>
+</html>

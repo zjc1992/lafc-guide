@@ -1,0 +1,97 @@
+/* Lost & Found Co. Guide - MVP Styles */
+:root {
+  --primary: #7c6fe0;
+  --primary-dark: #5a4db8;
+  --accent: #f5a623;
+  --bg: #f8f6ff;
+  --card: #ffffff;
+  --text: #2d2b4e;
+  --text-dim: #8884b0;
+  --border: #e8e5f5;
+  --shadow: 0 2px 12px rgba(124,111,224,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--primary);text-decoration:none}
+
+/* Header */
+.header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px}
+.header .logo{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px;color:white}
+.header .nav{display:flex;gap:2px}
+.header .nav a{color:rgba(255,255,255,0.8);padding:8px 12px;border-radius:8px;font-size:13px;transition:.3s}
+.header .nav a:hover,.header .nav a.active{background:rgba(255,255,255,0.15);color:white}
+@media(max-width:600px){.header .nav a{font-size:11px;padding:6px 8px}}
+
+/* Container */
+.container{max-width:1100px;margin:0 auto;padding:24px 20px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:20px;padding:32px;color:white;display:flex;gap:24px;align-items:center;margin-bottom:28px}
+.hero .icon{width:100px;height:100px;border-radius:16px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:48px;flex-shrink:0}
+.hero h1{font-size:26px;margin-bottom:4px}
+.hero p{font-size:14px;opacity:.9;line-height:1.6}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hero .tags span{background:rgba(255,255,255,0.2);padding:3px 12px;border-radius:10px;font-size:11px}
+
+/* Card Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-bottom:28px}
+.card{background:var(--card);border-radius:16px;padding:24px;box-shadow:var(--shadow);transition:.3s;border:1px solid transparent}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(124,111,224,0.15);border-color:var(--primary)}
+.card .icon{font-size:36px;margin-bottom:8px}
+.card h3{font-size:16px;margin-bottom:4px}
+.card p{font-size:13px;color:var(--text-dim);line-height:1.5}
+
+/* Section Title */
+.sec-title{font-size:20px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+
+/* Guide List */
+.g-item{background:var(--card);border-radius:10px;padding:14px 18px;margin-bottom:10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;cursor:pointer;transition:.3s}
+.g-item:hover{transform:translateX(4px);border-left:3px solid var(--primary)}
+.g-item .num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+.g-item .info{flex:1}
+.g-item .info .title{font-weight:600;font-size:14px}
+.g-item .info .desc{font-size:12px;color:var(--text-dim);margin-top:2px}
+.g-item .info .tags{display:flex;gap:4px;margin-top:4px}
+.g-item .info .tags span{font-size:10px;padding:2px 8px;border-radius:6px;background:#f0eef9;color:var(--primary)}
+
+/* Achievement Items */
+.a-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-radius:10px;margin-bottom:8px;box-shadow:var(--shadow)}
+.a-item .icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.a-item .info{flex:1}
+.a-item .info .title{font-weight:600;font-size:13px}
+.a-item .info .desc{font-size:11px;color:var(--text-dim);margin-top:2px}
+
+/* Items */
+.i-item{padding:12px 16px;background:var(--card);border-radius:10px;margin-bottom:8px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px}
+.i-item .loc{font-size:11px;color:var(--primary)}
+
+/* Tips */
+.tip{padding:20px;background:var(--card);border-radius:12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.tip h3{font-size:15px;margin-bottom:6px}
+.tip p{font-size:13px;color:var(--text-dim);line-height:1.7}
+
+/* Search */
+.search{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;outline:none;font-family:inherit;margin-bottom:16px;background:var(--card)}
+.search:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(124,111,224,0.1)}
+
+/* Footer */
+.footer{text-align:center;padding:24px;color:var(--text-dim);font-size:12px;border-top:1px solid var(--border);margin-top:40px}
+
+/* Page Detail */
+.detail-header{background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:16px;padding:20px 24px;color:white;margin-bottom:20px}
+.detail-header .breadcrumb{font-size:12px;opacity:.8;margin-bottom:6px}
+.detail-header .breadcrumb a{color:rgba(255,255,255,0.9)}
+.detail-header h1{font-size:22px}
+
+.detail-body{background:var(--card);border-radius:16px;padding:24px;box-shadow:var(--shadow);line-height:1.8;font-size:14px}
+.detail-body h2{font-size:18px;margin:20px 0 10px;color:var(--primary-dark)}
+.detail-body h3{font-size:15px;margin:14px 0 8px}
+.detail-body p{margin-bottom:10px}
+.detail-body ul{padding-left:18px;margin-bottom:10px}
+.detail-body li{margin-bottom:4px}
+
+/* Buttons */
+.btn{display:inline-block;padding:10px 24px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:.3s}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 4px 15px rgba(124,111,224,0.3)}
