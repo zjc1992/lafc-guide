@@ -223,3 +223,15 @@ const DATA = {
     { q: "Can I play this on Steam Deck?", a: "Yes! The game is fully compatible with Steam Deck and the controls work great with the touch screen." },
   ],
 };
+
+// 章节截图映射（Steam 官方截图）
+const CHAPTER_IMAGES = {
+  ch1: "images/screenshot1.jpg",
+  ch2: "images/screenshot2.jpg",
+  ch3: "images/screenshot3.jpg",
+  ch4: "images/screenshot4.jpg",
+  ch5: "images/screenshot5.jpg",
+  ch6: "images/screenshot6.jpg",
+  ch7: "images/screenshot7.jpg",
+  ch8: "images/screenshot1.jpg",
+};

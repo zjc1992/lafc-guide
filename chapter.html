@@ -30,8 +30,13 @@ const idx = DATA.chapters.indexOf(ch);
 if(ch){
   document.getElementById('title').textContent = ch.title;
   document.getElementById('bcTitle').textContent = ch.title;
+  document.getElementById('header').style.background = 'linear-gradient(135deg, #7c6fe0, #f5a623)';
 
-  let html = `<p>${ch.desc}</p>
+  // 章节截图
+  const img = CHAPTER_IMAGES[id] || 'images/screenshot1.jpg';
+
+  let html = `<img src="${img}" alt="${ch.title}" style="width:100%;border-radius:12px;margin-bottom:20px;box-shadow:var(--shadow);">
+    <p>${ch.desc}</p>
     <h2>📋 Chapter Overview</h2>
     <ul>
       <li><strong>Sections:</strong> ${ch.sections} parts</li>
