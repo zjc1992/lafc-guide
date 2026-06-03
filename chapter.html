@@ -2,24 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chapter Detail - Lost & Found Co.</title>
-<meta name="description" content="Detailed chapter walkthrough with item locations and Juju spirit spots.">
+<title>Chapter Guide - Lost & Found Co.</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="header"><div class="header-inner">
-  <a href="/" class="logo">🔍 L&amp;F Guide</a>
-  <nav class="nav"><a href="/">Home</a><a href="walkthrough.html" class="active">Walkthrough</a><a href="collectibles.html">Items</a><a href="sidequests.html">Quests</a><a href="achievements.html">Achievements</a><a href="tips.html">Tips</a></nav>
-</div></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo">🔍 L&amp;F Guide</a>
+    <button class="hamburger" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav"><a href="/">Home</a><a href="walkthrough.html" class="active">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html">Achievements</a><a href="sidequests.html">Quests</a><a href="bugs.html">Fixes</a></nav>
+  </div>
+</header>
+<main class="main">
 <div class="container">
-  <div class="detail-header" id="header">
-    <div class="breadcrumb"><a href="/">Home</a> / <a href="walkthrough.html">Walkthrough</a> / <span id="bcTitle">Chapter</span></div>
+  <div class="page-header">
+    <div class="breadcrumb" id="breadcrumb"><a href="/">Home</a> / <a href="walkthrough.html">Walkthrough</a> / <span id="bcTitle">Loading...</span></div>
     <h1 id="title">Loading...</h1>
   </div>
-  <div class="detail-body" id="body"></div>
-  <div style="margin-top:20px;display:flex;gap:12px;justify-content:space-between;" id="navBtns"></div>
+
+  <div class="sidebar-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-main">
+      <div id="content" class="detail-body"></div>
+      <div class="page-nav" id="pageNav"></div>
+    </div>
+  </div>
 </div>
 <div class="footer"><p>Lost & Found Co. Guide · Fan site</p></div>
+</main>
 <script src="js/data.js"></script>
 <script>
 const params = new URLSearchParams(location.search);
@@ -30,50 +40,69 @@ const idx = DATA.chapters.indexOf(ch);
 if(ch){
   document.getElementById('title').textContent = ch.title;
   document.getElementById('bcTitle').textContent = ch.title;
-  document.getElementById('header').style.background = 'linear-gradient(135deg, #7c6fe0, #f5a623)';
 
-  // 章节截图
-  const img = CHAPTER_IMAGES[id] || 'images/screenshot1.jpg';
+  const img = window.CHAPTER_IMAGES ? CHAPTER_IMAGES[id] : 'images/screenshot1.jpg';
 
-  let html = `<img src="${img}" alt="${ch.title}" style="width:100%;border-radius:12px;margin-bottom:20px;box-shadow:var(--shadow);">
+  // Content
+  let html = `<img src="${img}" alt="${ch.title}" style="width:100%;border-radius:8px;margin-bottom:16px;">
     <p>${ch.desc}</p>
-    <h2>📋 Chapter Overview</h2>
-    <ul>
-      <li><strong>Sections:</strong> ${ch.sections} parts</li>
-      <li><strong>Type:</strong> ${ch.tags.join(', ')}</li>
-    </ul>
+    <h2 id="overview">📋 Overview</h2>
+    <ul><li><strong>Sections:</strong> ${ch.sections} parts</li><li><strong>Type:</strong> ${ch.tags.join(', ')}</li><li><strong>Juju Spirits:</strong> ${ch.juju.length}</li></ul>
 
-    <h2>🎯 Walkthrough</h2>`;
+    <h2 id="walkthrough">🎯 Walkthrough</h2>`;
 
   ch.parts.forEach((p, i) => {
-    html += `<h3>Part ${i+1}: ${p.title}</h3><ul>`;
+    const sectionId = `part${i+1}`;
+    html += `<h3 id="${sectionId}" class="section-anchor">Part ${i+1}: ${p.title}</h3><ul>`;
     p.items.forEach(item => { html += `<li>🔹 <strong>Find:</strong> ${item}</li>`; });
     html += `</ul>`;
   });
 
-  html += `<h2>💜 Juju Spirit Locations</h2><ol>`;
+  html += `<h2 id="juju">💜 Juju Spirit Locations</h2><ol>`;
   ch.juju.forEach(j => { html += `<li>${j}</li>`; });
   html += `</ol>`;
 
-  html += `<h2>💡 Chapter Tips</h2>
-    <ul>
-      <li>Explore every corner before moving to the next section</li>
-      <li>Items may be hidden behind objects - try clicking suspicious areas</li>
-      <li>Complete all optional interactions for extra coins</li>
-    </ul>`;
+  html += `<h2>💡 Tips</h2>
+    <div class="tip-card"><p>Explore every corner before moving on. Items may be hidden behind objects. Complete all optional interactions for extra coins.</p></div>`;
 
-  document.getElementById('body').innerHTML = html;
+  document.getElementById('content').innerHTML = html;
 
-  // Nav
+  // Sidebar TOC
+  const sb = document.getElementById('sidebar');
+  let sbHtml = `<h3>📑 On this page</h3>
+    <a href="#overview">📋 Overview</a>
+    <a href="#walkthrough">🎯 Walkthrough</a>`;
+  ch.parts.forEach((p, i) => {
+    sbHtml += `<a href="#part${i+1}" style="padding-left:20px;font-size:13px;">Part ${i+1}: ${p.title}</a>`;
+  });
+  sbHtml += `<a href="#juju">💜 Juju Locations</a>`;
+  sb.innerHTML = sbHtml;
+
+  // Nav buttons
   let navHtml = '';
-  if(idx > 0) navHtml += `<a href="chapter.html?id=${DATA.chapters[idx-1].id}" class="btn btn-primary">← ${DATA.chapters[idx-1].title.replace(/Chapter \d+: /,'')}</a>`;
+  if(idx > 0) navHtml += `<a href="chapter.html?id=${DATA.chapters[idx-1].id}" class="btn btn-outline">← Previous</a>`;
   else navHtml += `<div></div>`;
-  if(idx < DATA.chapters.length-1) navHtml += `<a href="chapter.html?id=${DATA.chapters[idx+1].id}" class="btn btn-primary">${DATA.chapters[idx+1].title.replace(/Chapter \d+: /,'')} →</a>`;
+  if(idx < DATA.chapters.length-1) navHtml += `<a href="chapter.html?id=${DATA.chapters[idx+1].id}" class="btn btn-primary">Next Chapter →</a>`;
   else navHtml += `<div></div>`;
-  document.getElementById('navBtns').innerHTML = navHtml;
+  document.getElementById('pageNav').innerHTML = navHtml;
+
+  // Highlight current section in sidebar on scroll
+  window.addEventListener('scroll', () => {
+    const links = sb.querySelectorAll('a');
+    links.forEach(a => a.classList.remove('active'));
+    let current = sb.querySelector('a');
+    links.forEach(a => {
+      const href = a.getAttribute('href');
+      if(href && href.startsWith('#')){
+        const el = document.getElementById(href.slice(1));
+        if(el && el.getBoundingClientRect().top < 150) current = a;
+      }
+    });
+    if(current) current.classList.add('active');
+  });
 } else {
   document.getElementById('title').textContent = 'Chapter not found';
-  document.getElementById('body').innerHTML = '<p>This chapter doesn\'t exist.</p>';
+  document.getElementById('content').innerHTML = '<p>This chapter doesn\'t exist.</p>';
 }
 </script>
 </body>

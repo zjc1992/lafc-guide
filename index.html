@@ -1,129 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lost & Found Co. Guide - Walkthrough, Collectibles & Achievements</title>
-<meta name="description" content="Complete guide for Lost & Found Co. Full walkthrough with item locations, Juju spirit spots, side quests, achievements, and tips.">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost & Found Co. Complete Guide - Walkthrough, Items, Achievements</title>
+<meta name="description" content="The complete guide for Lost & Found Co. Full walkthrough with screenshots, all Juju spirit locations, hidden items, achievements, side quests, and pro tips.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="header">
+
+<header class="header">
   <div class="header-inner">
     <a href="/" class="logo">🔍 L&amp;F Guide</a>
-    <nav class="nav">
+    <button class="hamburger" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav" id="mainNav">
       <a href="/" class="active">Home</a>
-      <a href="walkthrough.html">Chapters</a>
-      <a href="collectibles.html">Items</a>
-      <a href="sidequests.html">Quests</a>
+      <a href="walkthrough.html">Walkthrough</a>
+      <a href="collectibles.html">Collectibles</a>
       <a href="achievements.html">Achievements</a>
-    <a href="tips.html">Tips</a>
-    <a href="bugs.html">Fixes</a>
-  </nav>
+      <a href="sidequests.html">Quests</a>
+      <a href="bugs.html">Fixes</a>
+    </nav>
   </div>
-</div>
+</header>
 
+<main class="main">
 <div class="container">
+
   <div class="hero">
-    <div class="icon">🔍</div>
+    <div class="hero-cover">🔍</div>
     <div>
-      <h1>Lost & Found Co. Guide</h1>
-      <p>Complete walkthrough, all Juju spirit spots, hidden item locations, side quests, achievements, and pro tips. Made for players who want 100% completion.</p>
+      <h1>Lost & Found Co. Complete Guide</h1>
+      <p>The ultimate resource for Lost & Found Co. — detailed walkthroughs, every Juju spirit location, all hidden items, full achievement guide, side quests, and expert tips. Made for 100% completion.</p>
       <div class="tags">
-        <span>🎮 Casual</span>
-        <span>🔍 Hidden Object</span>
-        <span>✨ Magic</span>
-        <span>🐤 Ducky</span>
+        <span>🎮 Casual</span><span>🔍 Hidden Object</span><span>✨ Magic</span><span>🐤 Ducky</span>
       </div>
     </div>
   </div>
 
-  <!-- Screenshot Gallery -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:28px;">
-    <img src="images/screenshot1.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
-    <img src="images/screenshot2.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
-    <img src="images/screenshot3.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
-    <img src="images/screenshot4.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
-    <img src="images/screenshot5.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
-    <img src="images/screenshot6.jpg" alt="Lost and Found Co. gameplay" style="width:100%;border-radius:10px;box-shadow:var(--shadow);cursor:pointer;" onclick="this.requestFullscreen?.()">
+  <div class="action-grid">
+    <a href="walkthrough.html" class="action-btn"><span class="icon">📖</span><span class="label">Walkthrough</span><span class="sub">8 chapters</span></a>
+    <a href="collectibles.html" class="action-btn"><span class="icon">💎</span><span class="label">Collectibles</span><span class="sub">All items</span></a>
+    <a href="achievements.html" class="action-btn"><span class="icon">🏆</span><span class="label">Achievements</span><span class="sub">20 total</span></a>
+    <a href="sidequests.html" class="action-btn"><span class="icon">🎯</span><span class="label">Side Quests</span><span class="sub">7 quests</span></a>
+    <a href="bugs.html" class="action-btn"><span class="icon">🐛</span><span class="label">Bug Fixes</span><span class="sub">Troubleshoot</span></a>
+    <a href="tips.html" class="action-btn"><span class="icon">💡</span><span class="label">Tips & FAQ</span><span class="sub">Pro tips</span></a>
   </div>
 
-  <div class="grid">
-    <a href="walkthrough.html" class="card">
-      <div class="icon">📖</div>
-      <h3>📖 Walkthrough</h3>
-      <p>8 chapters with item lists, Juju spots, and puzzle solutions. Detailed part-by-part guide.</p>
-    </a>
-    <a href="collectibles.html" class="card">
-      <div class="icon">💎</div>
-      <h3>💎 All Items</h3>
-      <p>Every hidden item, collectible, and key item mapped by chapter and location.</p>
-    </a>
-    <a href="sidequests.html" class="card">
-      <div class="icon">🎯</div>
-      <h3>🎯 Side Quests</h3>
-      <p>All optional quests with giver locations, requirements, and reward details.</p>
-    </a>
-    <a href="achievements.html" class="card">
-      <div class="icon">🏆</div>
-      <h3>🏆 Achievements</h3>
-      <p>Full 20 achievement list with unlock conditions including secret achievements.</p>
-    </a>
-    <a href="tips.html" class="card">
-      <div class="icon">💡</div>
-      <h3>💡 Tips & FAQ</h3>
-      <p>Game mechanics, speed run guide, furniture collection guide, and common questions.</p>
-    </a>
-    <a href="faq.html" class="card">
-      <div class="icon">❓</div>
-      <h3>❓ FAQ</h3>
-      <p>Frequently asked questions about gameplay, game length, Steam Deck support, and more.</p>
-    </a>
-    <a href="bugs.html" class="card">
-      <div class="icon">🐛</div>
-      <h3>🐛 Bug Fixes</h3>
-      <p>Common issues, crashes, save problems, and troubleshooting guides.</p>
-    </a>
+  <!-- Screenshots -->
+  <h2 class="sec-title">📸 Game Screenshots</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:32px;">
+    <img src="images/screenshot1.jpg" alt="" style="width:100%;border-radius:8px;cursor:pointer" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot2.jpg" alt="" style="width:100%;border-radius:8px;cursor:pointer" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot3.jpg" alt="" style="width:100%;border-radius:8px;cursor:pointer" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot4.jpg" alt="" style="width:100%;border-radius:8px;cursor:pointer" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot5.jpg" alt="" style="width:100%;border-radius:8px;cursor:pointer" onclick="this.requestFullscreen?.()">
+    <img src="images/screenshot6.jpg" alt="" style="width:100%;border-radius:8px;cursor:pointer" onclick="this.requestFullscreen?.()">
   </div>
 
   <h2 class="sec-title">📖 All Chapters</h2>
-  <div id="recent"></div>
+  <div class="chapter-grid" id="chapterGrid"></div>
 
-  <div style="margin-top:24px;padding:20px;background:linear-gradient(135deg,#e8e5f5,#f0eef9);border-radius:12px;text-align:center;">
-    <p style="font-size:14px;color:var(--text-dim);">🎮 <strong>Get the game on Steam</strong></p>
-    <a href="https://store.steampowered.com/app/2101390" class="btn btn-primary" style="margin-top:8px;" target="_blank">Open Steam Page →</a>
-  </div>
 </div>
 
-<div class="footer"><p>Lost & Found Co. Guide · Fan site · Not affiliated with the developer</p></div>
+<div class="footer">
+  <p>Lost & Found Co. Guide · Fan site · Not affiliated with the developer</p>
+  <p style="margin-top:4px;"><a href="https://store.steampowered.com/app/2101390" target="_blank">Get the game on Steam →</a></p>
+</div>
+</main>
 
 <script src="js/data.js"></script>
 <script>
-const recent = document.getElementById('recent');
-DATA.chapters.forEach((ch, i) => {
-  const img = CHAPTER_IMAGES[ch.id] || 'images/screenshot1.jpg';
-  recent.innerHTML += `
-    <a href="chapter.html?id=${ch.id}" class="g-item" style="gap:16px;">
-      <img src="${img}" alt="${ch.title}" style="width:100px;height:56px;border-radius:8px;object-fit:cover;flex-shrink:0;">
-      <div class="info">
-        <div class="title">${ch.title}</div>
-        <div class="desc">${ch.desc} · ${ch.sections} parts, ${ch.juju.length} Juju spirits</div>
-        <div class="tags">${ch.tags.map(t => `<span>${t}</span>`).join('')}</div>
-      </div>
-    </a>`;
+const grid = document.getElementById('chapterGrid');
+DATA.chapters.forEach(ch => {
+  const c = document.createElement('a');
+  c.href = `chapter.html?id=${ch.id}`;
+  c.className = 'ch-card';
+  c.innerHTML = `
+    <div class="ch-icon">📖</div>
+    <div class="ch-info">
+      <div class="ch-title">${ch.title}</div>
+      <div class="ch-meta">${ch.sections} parts · ${ch.juju.length} Juju spirits</div>
+    </div>
+    <span class="ch-arrow">→</span>`;
+  grid.appendChild(c);
+});
+
+// Close nav on click
+document.querySelectorAll('.nav a').forEach(a => {
+  a.onclick = () => document.getElementById('mainNav').classList.remove('open');
 });
 </script>
 </body>
 </html>
-
-  <!-- Video Section -->
-  <h2 class="sec-title">🎬 Official Trailer</h2>
-  <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin-bottom:28px;box-shadow:var(--shadow);">
-    <iframe src="https://store.steampowered.com/app/2101390" 
-      style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"
-      allow="autoplay; fullscreen" allowfullscreen>
-    </iframe>
-  </div>
-  <p style="text-align:center;font-size:13px;color:var(--text-dim);margin-bottom:28px;">
-    🎬 <a href="https://store.steampowered.com/app/2101390" target="_blank" style="color:var(--primary);">Watch on Steam →</a>
-  </p>

@@ -2,130 +2,49 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bug Fixes & Troubleshooting - Lost & Found Co.</title>
-<meta name="description" content="Common bugs, fixes, and troubleshooting for Lost & Found Co.">
+<title>Bug Fixes - Lost & Found Co. Guide</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="header"><div class="header-inner">
-  <a href="/" class="logo">🔍 L&amp;F Guide</a>
-  <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Chapters</a><a href="collectibles.html">Items</a><a href="bugs.html" class="active">Bug Fixes</a><a href="achievements.html">Achievements</a></nav>
-</div></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo">🔍 L&amp;F Guide</a>
+    <button class="hamburger" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html">Achievements</a><a href="sidequests.html">Quests</a><a href="bugs.html" class="active">Fixes</a></nav>
+  </div>
+</header>
+<main class="main">
 <div class="container">
-  <div class="detail-header" style="background:linear-gradient(135deg,#e17055,#d63031);">
+  <div class="page-header">
+    <div class="breadcrumb"><a href="/">Home</a> / Bug Fixes</div>
     <h1>🐛 Bug Fixes & Troubleshooting</h1>
-    <p style="opacity:.9;font-size:14px;">Common issues and solutions for Lost & Found Co.</p>
   </div>
 
-  <div class="tip" style="border-left:4px solid #e17055;">
-    <h3>⚠️ Game Not Launching</h3>
-    <p><strong>Symptoms:</strong> Clicking Play in Steam does nothing, or game crashes on startup.</p>
-    <p><strong>Fixes:</strong></p>
-    <ul>
-      <li>✅ Verify game files: Steam → Right-click game → Properties → Local Files → Verify Integrity</li>
-      <li>✅ Update GPU drivers (especially Intel integrated graphics)</li>
-      <li>✅ Restart Steam and try again</li>
-      <li>✅ Disable antivirus temporarily (false positives reported)</li>
-    </ul>
+  <div style="background:linear-gradient(135deg,#e17055,#d63031);border-radius:12px;padding:20px 24px;color:white;margin-bottom:24px;">
+    <p style="font-size:14px;opacity:0.9;">Having issues with Lost & Found Co.? Check these common fixes before contacting support.</p>
   </div>
 
-  <div class="tip" style="border-left:4px solid #e17055;">
-    <h3>🎬 Black Screen / No Video</h3>
-    <p><strong>Symptoms:</strong> Game audio works but screen is black, or cutscenes don't play.</p>
-    <p><strong>Fixes:</strong></p>
-    <ul>
-      <li>✅ Update your graphics card drivers</li>
-      <li>✅ Install latest version of <strong>DirectX</strong> and <strong>VC++ Redistributables</strong></li>
-      <li>✅ Try running in windowed mode: add <code>-windowed</code> to launch options</li>
-      <li>✅ Disable hardware acceleration in Discord/other overlays</li>
-    </ul>
-  </div>
-
-  <div class="tip" style="border-left:4px solid #e17055;">
-    <h3>🎮 Controller Not Working</h3>
-    <p><strong>Symptoms:</strong> Controller not detected, or buttons don't respond.</p>
-    <p><strong>Fixes:</strong></p>
-    <ul>
-      <li>✅ Make sure controller is connected <strong>before</strong> launching the game</li>
-      <li>✅ Use Steam's controller config: Steam → Settings → Controller → General Controller Settings</li>
-      <li>✅ Try Xbox/PlayStation controllers - they have best support</li>
-      <li>✅ Play with mouse/keyboard as fallback (game works great with mouse)</li>
-    </ul>
-  </div>
-
-  <div class="tip" style="border-left:4px solid #e17055;">
-    <h3>💾 Save Data Lost / Progress Reset</h3>
-    <p><strong>Symptoms:</strong> Game didn't save progress, or save file corrupted.</p>
-    <p><strong>Fixes:</strong></p>
-    <ul>
-      <li>✅ Make sure Steam Cloud Sync is enabled: Properties → General → Steam Cloud</li>
-      <li>✅ Don't alt+F4 during save icon animation</li>
-      <li>✅ Local save location: <code>%USERPROFILE%\AppData\LocalLow\LostAndFoundCo\</code></li>
-      <li>✅ Backup save files periodically</li>
-    </ul>
-  </div>
-
-  <div class="tip" style="border-left:4px solid #e17055;">
-    <h3>🐌 Game Running Slow / Lag</h3>
-    <p><strong>Symptoms:</strong> Low FPS, stuttering, slow response.</p>
-    <p><strong>Fixes:</strong></p>
-    <ul>
-      <li>✅ Lower resolution in game settings</li>
-      <li>✅ Close background programs (browser, Discord, etc.)</li>
-      <li>✅ Make sure laptop is plugged in (not on battery)</li>
-      <li>✅ Check if other Steam games run fine - could be system issue</li>
-    </ul>
-  </div>
-
-  <div class="tip" style="border-left:4px solid #e17055;">
-    <h3>🔊 No Sound / Audio Issues</h3>
-    <p><strong>Symptoms:</strong> No music, sound effects missing, or crackling audio.</p>
-    <p><strong>Fixes:</strong></p>
-    <ul>
-      <li>✅ Check system volume and game volume settings</li>
-      <li>✅ Try different audio output device</li>
-      <li>✅ Update audio drivers</li>
-      <li>✅ Disable audio enhancements in Windows sound settings</li>
-    </ul>
-  </div>
-
-  <div class="tip" style="border-left:4px solid #e17055;">
-    <h3>🔍 Items Not Clickable / Interaction Broken</h3>
-    <p><strong>Symptoms:</strong> Can't click on items, cursor doesn't change, or items don't respond.</p>
-    <p><strong>Fixes:</strong></p>
-    <ul>
-      <li>✅ Try clicking again in a different spot</li>
-      <li>✅ Save and reload: sometimes resets the interaction state</li>
-      <li>✅ Switch to a different resolution and back</li>
-      <li>✅ Restart the chapter from chapter select</li>
-    </ul>
-  </div>
-
-  <div class="tip" style="border-left:4px solid #e17055;">
-    <h3>🌐 Steam Deck Specific Issues</h3>
-    <p><strong>Fixes:</strong></p>
-    <ul>
-      <li>✅ Use Proton Experimental for best performance</li>
-      <li>✅ If touch screen not working, check Steam Deck controller config</li>
-      <li>✅ Try different Proton versions if game crashes</li>
-      <li>✅ Set resolution to 1280x800 for native Deck display</li>
-    </ul>
-  </div>
-
-  <h2 class="sec-title">💬 Need More Help?</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-    <a href="https://steamcommunity.com/app/2101390/discussions/" class="card" style="text-align:center;" target="_blank">
-      <div class="icon" style="font-size:32px;">💬</div>
-      <h3>Steam Discussions</h3>
-      <p>Ask the community for help</p>
-    </a>
-    <a href="https://store.steampowered.com/app/2101390" class="card" style="text-align:center;" target="_blank">
-      <div class="icon" style="font-size:32px;">📧</div>
-      <h3>Contact Developer</h3>
-      <p>Official support via Steam</p>
-    </a>
-  </div>
+  <div id="fixesList"></div>
 </div>
 <div class="footer"><p>Lost & Found Co. Guide · Fan site</p></div>
+</main>
+<script>
+const fixes = [
+  {title:"⚠️ Game Not Launching",content:"Verify game files: Steam → Right-click game → Properties → Local Files → Verify Integrity. Also update GPU drivers and restart Steam."},
+  {title:"🎬 Black Screen / No Video",content:"Update graphics drivers. Install DirectX and VC++ Redistributables. Try <code>-windowed</code> launch option. Disable Discord overlay."},
+  {title:"🎮 Controller Not Working",content:"Connect controller before launching. Configure in Steam Settings → Controller. Xbox/PlayStation controllers work best."},
+  {title:"💾 Save Data Lost",content:"Enable Steam Cloud Sync in Properties. Don't Alt+F4 during save. Local saves at: <code>%USERPROFILE%\\AppData\\LocalLow\\</code>"},
+  {title:"🐌 Game Running Slow",content:"Lower resolution. Close background apps. Plug in laptop (not battery). Update GPU drivers."},
+  {title:"🔊 No Sound",content:"Check system volume. Try different audio output. Update audio drivers. Disable audio enhancements."},
+  {title:"🔍 Items Not Clickable",content:"Save and reload. Switch resolution and back. Restart chapter from chapter select."},
+  {title:"🌐 Steam Deck Issues",content:"Use Proton Experimental. Set resolution to 1280x800. Try different Proton versions if crashes."},
+];
+document.getElementById('fixesList').innerHTML = fixes.map(f => `
+  <div class="tip-card" style="border-left-color:#e17055;">
+    <h3>${f.title}</h3>
+    <p>${f.content}</p>
+  </div>
+`).join('');
+</script>
 </body>
 </html>

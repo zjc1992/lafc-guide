@@ -2,31 +2,53 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Achievements - Lost & Found Co. Guide</title>
-<meta name="description" content="Full achievement list and unlock guide for Lost & Found Co.">
+<title>Achievements - Lost & Found Co. Complete Guide</title>
+<meta name="description" content="Full achievement list for Lost & Found Co. - all 20 achievements with unlock conditions.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="header"><div class="header-inner">
-  <a href="/" class="logo">🔍 L&amp;F Guide</a>
-  <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html" class="active">Achievements</a><a href="tips.html">Tips</a></nav>
-</div></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo">🔍 L&amp;F Guide</a>
+    <button class="hamburger" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html" class="active">Achievements</a><a href="sidequests.html">Quests</a><a href="bugs.html">Fixes</a></nav>
+  </div>
+</header>
+<main class="main">
 <div class="container">
-  <h2 class="sec-title">🏆 Achievements</h2>
-  <div id="list"></div>
-</div>
-<div class="footer"><p>Lost & Found Co. Guide · Fan site</p></div>
-<script src="js/data.js"></script>
-<script>
-document.getElementById('list').innerHTML = DATA.achievements.map(a => `
-  <div class="a-item">
-    <div class="icon" style="background:linear-gradient(135deg,#7c6fe033,#7c6fe022)">${a.icon}</div>
-    <div class="info">
-      <div class="title">${a.title}</div>
-      <div class="desc">${a.desc}</div>
+  <div class="page-header">
+    <div class="breadcrumb"><a href="/">Home</a> / Achievements</div>
+    <h1>🏆 Achievements</h1>
+  </div>
+
+  <div class="sidebar-layout">
+    <aside class="sidebar" id="sidebar">
+      <h3>Quick Links</h3>
+      <a href="#story" class="active">📖 Story</a>
+      <a href="#collection">💎 Collection</a>
+      <a href="#challenge">⚡ Challenge</a>
+    </aside>
+    <div class="sidebar-main">
+      <table class="ach-table">
+        <thead><tr><th></th><th>Achievement</th><th>How to Unlock</th></tr></thead>
+        <tbody id="achBody"></tbody>
+      </table>
     </div>
   </div>
-`).join('');
+</div>
+<div class="footer"><p>Lost & Found Co. Guide · Fan site</p></div>
+</main>
+<script src="js/data.js"></script>
+<script>
+const storyAch = [0,1,2,3,4,5,6,7];
+document.getElementById('achBody').innerHTML = DATA.achievements.map((a, i) => {
+  const isStory = i < 8;
+  return `<tr class="section-anchor" id="${isStory?'story':'collection'}" ${i===8?'style="border-top:2px solid var(--border)"':''}>
+    <td class="ach-icon">${a.icon}</td>
+    <td><strong>${a.title}</strong></td>
+    <td>${a.desc}</td>
+  </tr>`;
+}).join('');
 </script>
 </body>
 </html>

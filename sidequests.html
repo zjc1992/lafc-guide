@@ -3,32 +3,38 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Side Quests - Lost & Found Co. Guide</title>
-<meta name="description" content="All side quests with locations, requirements, and rewards.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="header"><div class="header-inner">
-  <a href="/" class="logo">🔍 L&amp;F Guide</a>
-  <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Items</a><a href="sidequests.html" class="active">Quests</a><a href="achievements.html">Achievements</a><a href="tips.html">Tips</a></nav>
-</div></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo">🔍 L&amp;F Guide</a>
+    <button class="hamburger" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html">Achievements</a><a href="sidequests.html" class="active">Quests</a><a href="bugs.html">Fixes</a></nav>
+  </div>
+</header>
+<main class="main">
 <div class="container">
-  <h2 class="sec-title">🎯 Side Quests</h2>
-  <div id="list"></div>
+  <div class="page-header">
+    <div class="breadcrumb"><a href="/">Home</a> / Side Quests</div>
+    <h1>🎯 Side Quests</h1>
+  </div>
+  <div class="card-list" id="qList"></div>
 </div>
 <div class="footer"><p>Lost & Found Co. Guide · Fan site</p></div>
+</main>
 <script src="js/data.js"></script>
 <script>
-document.getElementById('list').innerHTML = DATA.sideQuests.map((q,i) => `
-  <div class="tip" style="padding:16px 20px;">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-      <span style="font-size:20px;">📋</span>
-      <h3 style="margin:0;font-size:16px;">${q.title}</h3>
+document.getElementById('qList').innerHTML = DATA.sideQuests.map(q => `
+  <div class="card-item" style="flex-direction:column;align-items:stretch;">
+    <div class="ci-info">
+      <div class="ci-title">📋 ${q.title}</div>
+      <div style="font-size:13px;color:var(--text-dim);margin-top:6px;">
+        <strong>👤 Giver:</strong> ${q.giver}<br>
+        <strong>📝 Task:</strong> ${q.req}<br>
+        <strong>🎁 Reward:</strong> <span style="color:var(--primary);font-weight:600;">${q.reward}</span>
+      </div>
     </div>
-    <table style="width:100%;font-size:13px;border-collapse:collapse;">
-      <tr><td style="padding:3px 0;color:var(--text-dim);width:100px;">👤 Giver</td><td>${q.giver}</td></tr>
-      <tr><td style="padding:3px 0;color:var(--text-dim);">📝 Requirement</td><td>${q.req}</td></tr>
-      <tr><td style="padding:3px 0;color:var(--text-dim);">🎁 Reward</td><td style="color:var(--accent);font-weight:600;">${q.reward}</td></tr>
-    </table>
   </div>
 `).join('');
 </script>

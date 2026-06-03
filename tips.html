@@ -2,27 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tips & Tricks - Lost & Found Co. Guide</title>
-<meta name="description" content="Game tips, mechanics explained, and how to get unstuck in Lost & Found Co.">
+<title>Tips - Lost & Found Co. Guide</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="header"><div class="header-inner">
-  <a href="/" class="logo">🔍 L&amp;F Guide</a>
-  <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html">Achievements</a><a href="tips.html" class="active">Tips</a></nav>
-</div></div>
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo">🔍 L&amp;F Guide</a>
+    <button class="hamburger" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <nav class="nav"><a href="/">Home</a><a href="walkthrough.html">Walkthrough</a><a href="collectibles.html">Collectibles</a><a href="achievements.html">Achievements</a><a href="sidequests.html">Quests</a><a href="bugs.html">Fixes</a></nav>
+  </div>
+</header>
+<main class="main">
 <div class="container">
-  <h2 class="sec-title">💡 Tips & Tricks</h2>
-  <div id="list"></div>
+  <div class="page-header">
+    <div class="breadcrumb"><a href="/">Home</a> / Tips</div>
+    <h1>💡 Tips & Frequently Asked Questions</h1>
+  </div>
+
+  <h2 class="sec-title">💡 Pro Tips</h2>
+  <div id="tipsList"></div>
+
+  <h2 class="sec-title" style="margin-top:32px;">❓ FAQ</h2>
+  <div id="faqList"></div>
 </div>
 <div class="footer"><p>Lost & Found Co. Guide · Fan site</p></div>
+</main>
 <script src="js/data.js"></script>
 <script>
-document.getElementById('list').innerHTML = DATA.tips.map(t => `
-  <div class="tip">
-    <h3>${t.title}</h3>
-    <p>${t.content}</p>
-  </div>
+document.getElementById('tipsList').innerHTML = DATA.tips.map(t => `
+  <div class="tip-card"><h3>${t.title}</h3><p>${t.content}</p></div>
+`).join('');
+
+document.getElementById('faqList').innerHTML = DATA.faq.map(f => `
+  <div class="tip-card" style="border-left-color:#f5a623;"><h3>❓ ${f.q}</h3><p>${f.a}</p></div>
 `).join('');
 </script>
 </body>
